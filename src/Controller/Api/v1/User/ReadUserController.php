@@ -2,18 +2,17 @@
 
 namespace App\Controller\Api\v1\User;
 
-use App\Dto\ReadUserOutputDto;
 use App\Entity\User;
+use App\Service\Api\v1\UserService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 class ReadUserController extends AbstractController
 {
     public function __construct(
-        private readonly ObjectMapperInterface $objectMapper,
+        private UserService $userService,
     ) {
     }
 
@@ -21,7 +20,7 @@ class ReadUserController extends AbstractController
     #[IsGranted('read', 'user', 'Permission denied.')]
     public function __invoke(User $user): Response
     {
-        $data = $this->objectMapper->map($user, ReadUserOutputDto::class);
+        $data = $this->userService->readUser($user);
 
         return $this->json($data);
     }
