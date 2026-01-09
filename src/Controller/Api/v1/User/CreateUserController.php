@@ -2,7 +2,7 @@
 
 namespace App\Controller\Api\v1\User;
 
-use App\Dto\CreateUserInputDto;
+use App\Dto\Api\v1\User\CreateUserInputDto;
 use App\Service\Api\v1\UserService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;

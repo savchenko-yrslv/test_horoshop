@@ -2,11 +2,11 @@
 
 namespace App\Service\Api\v1;
 
-use App\Dto\CreateUserInputDto;
-use App\Dto\CreateUserOutputDto;
-use App\Dto\ReadUserOutputDto;
-use App\Dto\UpdateUserInputDto;
-use App\Dto\UpdateUserOutputDto;
+use App\Dto\Api\v1\User\CreateUserInputDto;
+use App\Dto\Api\v1\User\CreateUserOutputDto;
+use App\Dto\Api\v1\User\ReadUserOutputDto;
+use App\Dto\Api\v1\User\UpdateUserInputDto;
+use App\Dto\Api\v1\User\UpdateUserOutputDto;
 use App\Entity\User;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;

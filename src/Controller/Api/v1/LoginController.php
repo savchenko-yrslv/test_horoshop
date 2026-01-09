@@ -2,9 +2,8 @@
 
 namespace App\Controller\Api\v1;
 
-use App\Entity\AccessToken;
 use App\Entity\User;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Service\Api\v1\AccessTokenService;
 use Random\RandomException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -14,7 +13,7 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 class LoginController extends AbstractController
 {
     public function __construct(
-        private readonly EntityManagerInterface $em,
+        private AccessTokenService $accessTokenService,
     ) {
     }
 
@@ -28,14 +27,8 @@ class LoginController extends AbstractController
             return $this->json('Missing credentials.', Response::HTTP_UNAUTHORIZED);
         }
 
-        $token = new AccessToken($user);
-        $this->em->persist($token);
-        $this->em->flush();
+        $data = $this->accessTokenService->generateToken($user);
 
-        return $this->json([
-            'user' => $user->getUserIdentifier(),
-            'token' => $token->getToken(),
-            'expires_at' => $token->getExpiresAt(),
-        ]);
+        return $this->json($data);
     }
 }

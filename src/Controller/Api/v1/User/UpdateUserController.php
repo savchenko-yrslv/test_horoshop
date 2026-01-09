@@ -2,7 +2,7 @@
 
 namespace App\Controller\Api\v1\User;
 
-use App\Dto\UpdateUserInputDto;
+use App\Dto\Api\v1\User\UpdateUserInputDto;
 use App\Entity\User;
 use App\Service\Api\v1\UserService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;

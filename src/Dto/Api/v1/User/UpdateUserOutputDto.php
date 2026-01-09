@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Dto;
+namespace App\Dto\Api\v1\User;
 
 use App\Entity\User;
 use Symfony\Component\ObjectMapper\Attribute\Map;
